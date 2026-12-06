@@ -1,0 +1,31 @@
+Attribution and licensing notice
+================================
+
+Base model and finetuning framework
+-----------------------------------
+* MOSS-TTS v1.5 — OpenMOSS Team, https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5
+* MOSS-Audio-Tokenizer — OpenMOSS Team, https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer
+* Finetuning framework — OpenMOSS/MOSS-TTS (Apache-2.0), https://github.com/OpenMOSS/MOSS-TTS
+  This repository's reproduction recipe runs against the pinned upstream commit 934d6826
+  (moss_tts_delay/finetuning: prepare_data.py, dataset.py, sft.py). All rights of the
+  original authors are preserved; the Apache-2.0 LICENSE applies to this repository.
+
+Training data
+-------------
+* Original Argentinian Spanish recordings/transcripts: ylacombe,
+  https://huggingface.co/datasets/ylacombe/google-argentinian-spanish (CC BY 4.0).
+* Normalized derivative datasets (uniform VAD; boundary-normalized): groxaxo,
+  https://huggingface.co/datasets/groxaxo/google-latam-spanish-uniform-vad and
+  https://huggingface.co/datasets/groxaxo/google-latam-spanish-boundary-normalized
+  (CC BY-SA 4.0).
+* No audio is redistributed in this repository — code, configuration, and records only.
+
+Adapter and finetune record
+---------------------------
+* The es-AR LoRA adapter, the recorded finetune arguments (finetune_args.json), the
+  reconstructed launcher, and this model card/notice: groxaxo, 2026.
+* Model repo: https://huggingface.co/groxaxo/MOSS-TTS-v1.5-Argentina (Apache-2.0)
+* Quantized derivative lineage: https://huggingface.co/groxaxo/MOSS-TTS-v1.5-Argentina-MLX-Quantizations
+
+No private reference recordings or voice-conditioning codes are distributed with this
+adapter or with this repository.

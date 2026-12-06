@@ -1,0 +1,17 @@
+# Training artifacts and data never belong in this repo
+data/
+runs/
+tools/
+smoke-work/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.flac
+*.pt
+*.bin
+*.safetensors
+*.gguf
+*.log
+.env
+.hf_token
