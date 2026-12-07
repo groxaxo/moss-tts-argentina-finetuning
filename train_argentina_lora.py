@@ -257,7 +257,14 @@ def main() -> None:
 
     if not grad.nonzero_gradient:
         raise RuntimeError('MOSS LoRA parameters did not receive nonzero gradients.')
-    losses = [entry['loss'] for entry in trainer.state.log_history if 'loss' in entry]
+    losses = [entry['loss'] for entry in trainer.state.log_history
+              if isinstance(entry.get('loss'), (int, float))]
+    if not losses:
+        # Short runs (e.g. --smoke) produce no intermediate log entries; transformers 5.x
+        # records the final train_loss in the last log_history entry as a string.
+        final = trainer.state.log_history[-1] if trainer.state.log_history else {}
+        if final.get('train_loss') is not None:
+            losses = [float(final['train_loss'])]
     if not losses or not all(math.isfinite(v) for v in losses):
         raise RuntimeError('MOSS training did not produce finite losses.')
 
