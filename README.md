@@ -59,7 +59,7 @@ says so inline. The recorded configuration is ground truth; the recipe below rep
 | Optimizer | AdamW(β₁ 0.9, β₂ 0.95, ε 1e-8), weight decay 0.01 |
 | LR schedule | 2e-6 peak, cosine, warmup ratio 0.03 |
 | Batch | 1 per device × 8 gradient-accumulation steps, grad clip 0.5 |
-| Precision | BF16, attention `auto`, gradient checkpointing on |
+| Precision | BF16, attention `sdpa` (recorded as `auto` in `finetune_args.json`; resolved via the sibling harness), gradient checkpointing on |
 | Loss | channelwise `"1,32"` → uniform `[1.0] × 33` across text head + 32 audio heads |
 | Seed | 42 |
 | Data | es-AR recordings (ylacombe lineage); male continuation trained on 1,678 prepared samples |

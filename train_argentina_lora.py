@@ -89,7 +89,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument('--logging-steps', type=int, default=10)
     p.add_argument('--num-workers', type=int, default=0)
     p.add_argument('--mixed-precision', type=str, default='bf16', choices=['no', 'fp16', 'bf16'])
-    p.add_argument('--attn-implementation', type=str, default='auto')
+    # finetune_args.json records attn_implementation "auto" (harness placeholder); the
+    # surviving sibling harness resolved it to sdpa, which is what transformers 5.x needs.
+    p.add_argument('--attn-implementation', type=str, default='sdpa')
     p.add_argument('--n-vq', type=int, default=32)
     p.add_argument('--channelwise-loss-weight', type=str, default='1,32',
                    help='Upstream semantics: n_vq+1 values, or two values '
