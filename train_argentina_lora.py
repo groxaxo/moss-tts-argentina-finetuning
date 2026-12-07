@@ -208,6 +208,17 @@ def main() -> None:
 
     epochs = 1 if args.smoke else args.num_epochs
     grad = GradientCheck()
+    # Warmup resolution mirrors upstream sft.resolve_warmup_steps: transformers 5.x
+    # TrainingArguments takes warmup_steps only; the recorded warmup_ratio (0.03) is
+    # converted to a step count against the planned total steps.
+    if args.max_train_steps:
+        total_train_steps = args.max_train_steps
+    else:
+        steps_per_epoch = math.ceil(len(dataset) / max(1, args.per_device_batch_size * args.gradient_accumulation_steps))
+        total_train_steps = steps_per_epoch * epochs
+    warmup_steps = args.warmup_steps
+    if warmup_steps <= 0 and args.warmup_ratio > 0:
+        warmup_steps = math.ceil(total_train_steps * args.warmup_ratio)
     settings = TrainingArguments(
         output_dir=str(out),
         num_train_epochs=epochs,
@@ -219,8 +230,7 @@ def main() -> None:
         adam_beta1=args.adam_beta1,
         adam_beta2=args.adam_beta2,
         adam_epsilon=args.adam_eps,
-        warmup_steps=args.warmup_steps,
-        warmup_ratio=args.warmup_ratio,
+        warmup_steps=warmup_steps,
         lr_scheduler_type=args.lr_scheduler_type,
         bf16=args.mixed_precision == 'bf16',
         fp16=args.mixed_precision == 'fp16',
